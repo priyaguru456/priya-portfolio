@@ -1,0 +1,88 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj
+4 0 obj << /Length 6067 >> stream
+0.42 0.21 0.78 rg 0 834 595 8 re f
+0.06 0.06 0.1 rg BT /F2 24 Tf 48 796 Td (PRIYA GURU) Tj ET
+0.3 0.3 0.38 rg BT /F1 11.5 Tf 48 777 Td (Software Engineer & Full-Stack Developer  |  PractoMind, Bhubaneswar, Odisha) Tj ET
+0.36 0.36 0.44 rg BT /F1 9 Tf 48 760 Td (priyaguru389@gmail.com  |  +91 9692343743  |  Bhubaneswar, Odisha, India) Tj ET
+0.42 0.21 0.78 rg BT /F1 9 Tf 48 746 Td (github.com/priyaguru456  |  linkedin.com/in/priya-guru-817455342) Tj ET
+0.42 0.21 0.78 rg BT /F2 10.5 Tf 48 718 Td (PROFESSIONAL SUMMARY) Tj ET
+0.85 0.83 0.92 RG 0.75 w 48 713 m 547 713 l S
+0.1 0.1 0.14 rg BT /F1 9.5 Tf 48 698 Td (Software Engineer experienced in building modern, scalable, and user-friendly full-stack web applications.) Tj ET
+0.1 0.1 0.14 rg BT /F1 9.5 Tf 48 684.5 Td (Industry experience on Real Estate CRM platforms and Fintech applications at PractoMind, Bhubaneswar, Odisha.) Tj ET
+0.1 0.1 0.14 rg BT /F1 9.5 Tf 48 671 Td (Works across React.js, JavaScript, Node.js, Express.js, REST API integration, database-driven systems, and modern UI.) Tj ET
+0.42 0.21 0.78 rg BT /F2 10.5 Tf 48 647.5 Td (PROFESSIONAL EXPERIENCE) Tj ET
+0.85 0.83 0.92 RG 0.75 w 48 642.5 m 547 642.5 l S
+0.06 0.06 0.1 rg BT /F2 10.5 Tf 48 627.5 Td (Software Engineer / Developer  -  PractoMind) Tj ET
+0.36 0.36 0.44 rg BT /F1 9 Tf 418 627.5 Td (Bhubaneswar, Odisha, India) Tj ET
+0.36 0.36 0.44 rg BT /F1 9 Tf 48 614.5 Td (Domains: Real Estate CRM & Fintech Applications) Tj ET
+0.1 0.1 0.14 rg BT /F1 9.2 Tf 54 600.5 Td (- Frontend & Backend Development using React.js, JavaScript, Node.js, and Express.js) Tj ET
+0.1 0.1 0.14 rg BT /F1 9.2 Tf 54 587.5 Td (- Modern UI Engineering, responsive screens, and structured CRM workflows) Tj ET
+0.1 0.1 0.14 rg BT /F1 9.2 Tf 54 574.5 Td (- REST API integration and database-driven full-stack application development) Tj ET
+0.42 0.21 0.78 rg BT /F2 10.5 Tf 48 551.5 Td (SELECTED PROJECTS) Tj ET
+0.85 0.83 0.92 RG 0.75 w 48 546.5 m 547 546.5 l S
+0.08 0.08 0.12 rg BT /F2 9.6 Tf 48 531.5 Td (Real Estate CRM \(PractoMind\)) Tj ET
+0.42 0.21 0.78 rg BT /F1 8.2 Tf 255 531.5 Td (React, JavaScript, Node.js, Express.js, MySQL) Tj ET
+0.22 0.22 0.28 rg BT /F1 8.9 Tf 54 519.5 Td (CRM platform supporting property management, lead handling, team workflows, and reports.) Tj ET
+0.08 0.08 0.12 rg BT /F2 9.6 Tf 48 503.5 Td (Fintech Application \(PractoMind\)) Tj ET
+0.42 0.21 0.78 rg BT /F1 8.2 Tf 255 503.5 Td (React.js, JavaScript, REST APIs, Responsive UI) Tj ET
+0.22 0.22 0.28 rg BT /F1 8.9 Tf 54 491.5 Td (Financial service workflows, user authentication, and mobile-responsive dashboards.) Tj ET
+0.08 0.08 0.12 rg BT /F2 9.6 Tf 48 475.5 Td (NexusOps AI) Tj ET
+0.42 0.21 0.78 rg BT /F1 8.2 Tf 255 475.5 Td (github.com/priyaguru456/Nexusops-Ai) Tj ET
+0.22 0.22 0.28 rg BT /F1 8.9 Tf 54 463.5 Td (AI-powered developer productivity, interaction interface, and workflow platform.) Tj ET
+0.08 0.08 0.12 rg BT /F2 9.6 Tf 48 447.5 Td (APIWatch) Tj ET
+0.42 0.21 0.78 rg BT /F1 8.2 Tf 255 447.5 Td (github.com/priyaguru456/API_Watch) Tj ET
+0.22 0.22 0.28 rg BT /F1 8.9 Tf 54 435.5 Td (API monitoring and observability platform for uptime, latency, and error tracking.) Tj ET
+0.08 0.08 0.12 rg BT /F2 9.6 Tf 48 419.5 Td (TeamSync) Tj ET
+0.42 0.21 0.78 rg BT /F1 8.2 Tf 255 419.5 Td (React, Java, Spring Boot, JWT, MySQL) Tj ET
+0.22 0.22 0.28 rg BT /F1 8.9 Tf 54 407.5 Td (Employee management system with tasks, attendance, and role-based dashboards.) Tj ET
+0.08 0.08 0.12 rg BT /F2 9.6 Tf 48 391.5 Td (E-Shop) Tj ET
+0.42 0.21 0.78 rg BT /F1 8.2 Tf 255 391.5 Td (React, Node.js, Express.js, MongoDB) Tj ET
+0.22 0.22 0.28 rg BT /F1 8.9 Tf 54 379.5 Td (Full-stack e-commerce platform with authentication, cart, and payment gateway.) Tj ET
+0.08 0.08 0.12 rg BT /F2 9.6 Tf 48 363.5 Td (Pizza Store) Tj ET
+0.42 0.21 0.78 rg BT /F1 8.2 Tf 255 363.5 Td (React, JavaScript, CSS3, Database Integration) Tj ET
+0.22 0.22 0.28 rg BT /F1 8.9 Tf 54 351.5 Td (Food delivery web application with menu pricing, customization, and cart management.) Tj ET
+0.42 0.21 0.78 rg BT /F2 10.5 Tf 48 329.5 Td (TECHNICAL SKILLS) Tj ET
+0.85 0.83 0.92 RG 0.75 w 48 324.5 m 547 324.5 l S
+0.1 0.1 0.14 rg BT /F2 9.2 Tf 48 309.5 Td (Frontend:) Tj ET
+0.2 0.2 0.26 rg BT /F1 9.2 Tf 118 309.5 Td (React.js, JavaScript, HTML5, CSS3, Tailwind CSS, Responsive UI Development) Tj ET
+0.1 0.1 0.14 rg BT /F2 9.2 Tf 48 296 Td (Backend:) Tj ET
+0.2 0.2 0.26 rg BT /F1 9.2 Tf 118 296 Td (Node.js, Express.js, REST API Development, API Integration, Authentication) Tj ET
+0.1 0.1 0.14 rg BT /F2 9.2 Tf 48 282.5 Td (Database:) Tj ET
+0.2 0.2 0.26 rg BT /F1 9.2 Tf 118 282.5 Td (MySQL, MongoDB, SQL) Tj ET
+0.1 0.1 0.14 rg BT /F2 9.2 Tf 48 269 Td (Additional:) Tj ET
+0.2 0.2 0.26 rg BT /F1 9.2 Tf 118 269 Td (Java, Spring Boot, JWT, Git, GitHub) Tj ET
+0.1 0.1 0.14 rg BT /F2 9.2 Tf 48 255.5 Td (Exploring:) Tj ET
+0.2 0.2 0.26 rg BT /F1 9.2 Tf 118 255.5 Td (TypeScript, AI Engineering, Advanced Full-Stack Architecture) Tj ET
+0.42 0.21 0.78 rg BT /F2 10.5 Tf 48 232 Td (EDUCATION) Tj ET
+0.85 0.83 0.92 RG 0.75 w 48 227 m 547 227 l S
+0.06 0.06 0.1 rg BT /F2 10 Tf 48 212 Td (B.Tech in Computer Science & Engineering) Tj ET
+0.36 0.36 0.44 rg BT /F2 9 Tf 486 212 Td (2022 - 2026) Tj ET
+0.24 0.24 0.3 rg BT /F1 9.2 Tf 48 199 Td (Gandhi Engineering College, Bhubaneswar  |  CGPA: 8.2 / 10) Tj ET
+0.42 0.21 0.78 rg BT /F2 10.5 Tf 48 177 Td (TRAINING & ACHIEVEMENTS) Tj ET
+0.85 0.83 0.92 RG 0.75 w 48 172 m 547 172 l S
+0.1 0.1 0.14 rg BT /F1 9.2 Tf 54 157 Td (- Infosys: Web Development Training) Tj ET
+0.1 0.1 0.14 rg BT /F1 9.2 Tf 54 144 Td (- Apna College: Java Training) Tj ET
+0.1 0.1 0.14 rg BT /F1 9.2 Tf 54 131 Td (- Internshala: Soft Skills Training) Tj ET
+0.1 0.1 0.14 rg BT /F1 9.2 Tf 54 118 Td (- First position in a college-level coding competition) Tj ET
+0.1 0.1 0.14 rg BT /F1 9.2 Tf 54 105 Td (- Open-source contributions on GitHub) Tj ET
+0.88 0.88 0.92 RG 0.5 w 48 52 m 547 52 l S
+0.5 0.5 0.58 rg BT /F1 8 Tf 48 38 Td (Priya Guru  |  Software Engineer & Full-Stack Developer  |  Bhubaneswar, Odisha, India) Tj ET
+endstream endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000006370 00000 n 
+0000006440 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+6515
+%%EOF

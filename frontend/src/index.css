@@ -1,0 +1,523 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050508;
+  --color-charcoal: #0b0b11;
+  --color-graphite: #12121c;
+  --color-surface: #171723;
+  --color-violet-electric: #8b5cf6;
+  --color-violet-soft: #a78bfa;
+  --color-indigo-deep: #4f46e5;
+}
+
+@layer base {
+  html {
+    background-color: #050508;
+    color: #f5f5f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: #050508;
+    color: #f5f5f7;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle architectural grid background */
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Restrained violet-to-white display text gradient */
+.text-gradient-violet {
+  background: linear-gradient(125deg, #ffffff 10%, #e4d8ff 48%, #9f7aea 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Isometric 3D perspective stage for Skills layer visualizer */
+.iso-stage {
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+}
+
+.iso-plane {
+  transform-style: preserve-3d;
+  transform: rotateX(54deg) rotateZ(-28deg);
+}
+
+/* Infinite kinetic marquee */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Subtle ambient keyframes for hero fallback & decorative drift */
+@keyframes slowFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-float {
+  animation: slowFloat 8s ease-in-out infinite;
+}
+
+.animate-slow-spin {
+  animation: slowSpin 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-slow-float,
+  .animate-slow-spin,
+  .animate-marquee {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Light Mode Theme (applied when <html class="light">)
+   Default follows OS preference via "system" theme mode.
+   Elements with .preserve-dark keep their crisp dark UI preview framing.
+   ========================================================================== */
+html.light,
+html.light body {
+  background-color: #f7f7fb !important;
+  color: #111118 !important;
+}
+
+html,
+body {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.light ::selection {
+  background-color: rgba(124, 58, 237, 0.2);
+  color: #111118;
+}
+
+html.light .text-gradient-violet {
+  background: linear-gradient(125deg, #18102d 8%, #5b21b6 52%, #7c3aed 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.light .bg-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 24, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 24, 0.05) 1px, transparent 1px);
+}
+
+/* Page & section backgrounds */
+html.light .bg-\[\#050508\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-\[\#050508\]\/98:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #f7f7fb;
+}
+
+html.light .bg-\[\#060609\]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #f1f1f7;
+}
+
+html.light .bg-\[\#060609\]\/98:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: rgba(247, 247, 251, 0.97);
+}
+
+html.light .bg-\[\#07070c\]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #ffffff;
+}
+
+html.light .bg-\[\#08080e\]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #f4f3f9;
+}
+
+html.light .bg-\[\#09090f\]\/82:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-\[\#090910\]\/90:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 36px rgba(17, 17, 24, 0.08);
+}
+
+html.light .bg-\[\#0a0a10\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-\[\#0a0a12\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-\[\#0b0b11\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-\[\#0b0b12\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-\[\#0b0b13\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-\[\#0b0b12\]\/95:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-\[\#0e0e16\]\/85:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-\[\#12121f\]\/82:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #ffffff;
+  box-shadow: 0 10px 30px rgba(17, 17, 24, 0.06);
+}
+
+html.light .bg-\[\#0c0c14\]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #f6f6fb;
+}
+
+/* Modal backdrops */
+html.light .bg-black\/75,
+html.light .bg-black\/82 {
+  background-color: rgba(17, 17, 28, 0.38);
+}
+
+/* Primary inverted buttons (dark ink in light mode) */
+html.light a.bg-white:not(.preserve-dark *),
+html.light button.bg-white:not(.preserve-dark *) {
+  background-color: #141221;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(20, 18, 33, 0.14);
+}
+
+html.light a.bg-white:not(.preserve-dark *):hover,
+html.light button.bg-white:not(.preserve-dark *):hover {
+  background-color: #2b2645;
+  color: #ffffff;
+}
+
+/* Subtle white tint fills -> subtle ink tint fills */
+html.light .bg-white\/\[0\.02\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-white\/\[0\.025\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-white\/\[0\.03\]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: rgba(17, 17, 24, 0.03);
+}
+
+html.light .bg-white\/\[0\.04\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-white\/\[0\.05\]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: rgba(17, 17, 24, 0.045);
+}
+
+html.light .bg-white\/\[0\.09\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-white\/\[0\.1\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-white\/10:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-white\/12:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-white\/15:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-white\/20:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: rgba(17, 17, 24, 0.08);
+}
+
+html.light .hover\:bg-white\/\[0\.02\]:not(.preserve-dark):not(.preserve-dark *):hover,
+html.light .hover\:bg-white\/\[0\.025\]:not(.preserve-dark):not(.preserve-dark *):hover,
+html.light .hover\:bg-white\/\[0\.04\]:not(.preserve-dark):not(.preserve-dark *):hover,
+html.light .hover\:bg-white\/\[0\.05\]:not(.preserve-dark):not(.preserve-dark *):hover {
+  background-color: rgba(17, 17, 24, 0.055);
+}
+
+/* Soft glow tints */
+html.light .bg-violet-700\/18,
+html.light .bg-violet-700\/14,
+html.light .bg-indigo-600\/14,
+html.light .bg-violet-600\/22,
+html.light .bg-violet-600\/20,
+html.light .bg-violet-600\/18,
+html.light .bg-violet-600\/15,
+html.light .bg-indigo-500\/12 {
+  opacity: 0.42;
+}
+
+/* Gradients (pure color values required by Tailwind v4 --tw-gradient-* variables) */
+html.light .from-\[\#050508\] {
+  --tw-gradient-from: #f7f7fb;
+}
+
+html.light .via-\[\#050508\]\/92 {
+  --tw-gradient-via: rgba(247, 247, 251, 0.92);
+}
+
+html.light .from-\[\#141026\] {
+  --tw-gradient-from: #efe9ff;
+}
+
+html.light .via-\[\#0c0c14\] {
+  --tw-gradient-via: #f6f5fc;
+}
+
+html.light .to-\[\#08080e\] {
+  --tw-gradient-to: #ffffff;
+}
+
+html.light .from-violet-600\/35:not(.preserve-dark):not(.preserve-dark *) {
+  --tw-gradient-from: rgba(124, 58, 237, 0.16);
+}
+
+html.light .via-indigo-900\/55:not(.preserve-dark):not(.preserve-dark *) {
+  --tw-gradient-via: rgba(99, 102, 241, 0.12);
+}
+
+html.light .to-\[\#121024\]\/92:not(.preserve-dark):not(.preserve-dark *) {
+  --tw-gradient-to: rgba(255, 255, 255, 0.96);
+}
+
+html.light .from-violet-500\/\[0\.09\] {
+  --tw-gradient-from: rgba(124, 58, 237, 0.09);
+}
+
+html.light .shadow-\[0_18px_45px_rgba\(124\,58\,237\,0\.42\)\] {
+  box-shadow: 0 18px 40px rgba(124, 58, 237, 0.18);
+}
+
+/* Text colors */
+html.light .text-white:not(.preserve-dark):not(.preserve-dark *):not(a.bg-white):not(button.bg-white):not(.bg-white *),
+html.light .text-\[\#f5f5f7\]:not(.preserve-dark):not(.preserve-dark *) {
+  color: #111118;
+}
+
+html.light .text-zinc-100:not(.preserve-dark):not(.preserve-dark *) {
+  color: #1a1a26;
+}
+
+html.light .text-zinc-200:not(.preserve-dark):not(.preserve-dark *) {
+  color: #272736;
+}
+
+html.light .text-zinc-300:not(.preserve-dark):not(.preserve-dark *) {
+  color: #3f3f52;
+}
+
+html.light .text-zinc-400:not(.preserve-dark):not(.preserve-dark *) {
+  color: #555568;
+}
+
+html.light .text-zinc-500:not(.preserve-dark):not(.preserve-dark *) {
+  color: #6b6b80;
+}
+
+html.light .text-zinc-600:not(.preserve-dark):not(.preserve-dark *) {
+  color: #828298;
+}
+
+html.light .placeholder\:text-zinc-500::placeholder {
+  color: #828298;
+}
+
+html.light .hover\:text-white:not(.preserve-dark):not(.preserve-dark *):not(a.bg-white):not(button.bg-white):hover {
+  color: #111118;
+}
+
+html.light .hover\:text-zinc-200:not(.preserve-dark):not(.preserve-dark *):hover {
+  color: #1a1a26;
+}
+
+html.light .group:hover .group-hover\:text-white:not(.preserve-dark):not(.preserve-dark *) {
+  color: #111118;
+}
+
+html.light .group:hover .group-hover\:text-zinc-200:not(.preserve-dark):not(.preserve-dark *) {
+  color: #1a1a26;
+}
+
+/* Violet / Accent colors tuned for accessible contrast on light backgrounds */
+html.light .text-violet-100:not(.preserve-dark):not(.preserve-dark *),
+html.light .text-violet-200:not(.preserve-dark):not(.preserve-dark *) {
+  color: #4c1d95;
+}
+
+html.light .text-violet-300:not(.preserve-dark):not(.preserve-dark *),
+html.light .text-violet-300\/90:not(.preserve-dark):not(.preserve-dark *),
+html.light .text-violet-300\/80:not(.preserve-dark):not(.preserve-dark *) {
+  color: #6d28d9;
+}
+
+html.light .text-violet-400:not(.preserve-dark):not(.preserve-dark *) {
+  color: #7c3aed;
+}
+
+html.light .hover\:text-violet-200:hover,
+html.light .hover\:text-violet-300:hover,
+html.light .group:hover .group-hover\:text-violet-300 {
+  color: #5b21b6;
+}
+
+html.light .text-emerald-200:not(.preserve-dark):not(.preserve-dark *),
+html.light .text-emerald-300:not(.preserve-dark):not(.preserve-dark *) {
+  color: #047857;
+}
+
+html.light .text-emerald-400:not(.preserve-dark):not(.preserve-dark *) {
+  color: #059669;
+}
+
+html.light .hover\:text-emerald-300:hover {
+  color: #065f46;
+}
+
+html.light .text-amber-200\/90:not(.preserve-dark):not(.preserve-dark *),
+html.light .text-amber-300:not(.preserve-dark):not(.preserve-dark *) {
+  color: #92400e;
+}
+
+html.light .text-rose-200:not(.preserve-dark):not(.preserve-dark *) {
+  color: #9f1239;
+}
+
+html.light .text-rose-400:not(.preserve-dark):not(.preserve-dark *) {
+  color: #be123c;
+}
+
+/* Status chip backgrounds in light mode */
+html.light .bg-emerald-500\/10:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-emerald-500\/15:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+html.light .bg-amber-500\/\[0\.05\]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+html.light .bg-rose-500\/10:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: rgba(244, 63, 94, 0.1);
+}
+
+html.light .bg-violet-500\/12:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-violet-500\/18:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-violet-500\/20:not(.preserve-dark):not(.preserve-dark *),
+html.light .bg-violet-500\/25:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: rgba(124, 58, 237, 0.12);
+}
+
+html.light .bg-violet-500\/\[0\.08\]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: rgba(124, 58, 237, 0.08);
+}
+
+html.light .hover\:bg-violet-500\/10:hover,
+html.light .hover\:bg-violet-500\/12:hover {
+  background-color: rgba(124, 58, 237, 0.1);
+}
+
+/* Borders & dividers */
+html.light .border-white\/\[0\.06\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-white\/\[0\.07\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-white\/\[0\.08\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-white\/\[0\.09\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-white\/\[0\.1\]:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-white\/8:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-white\/10:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-white\/12:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-white\/14:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-white\/15:not(.preserve-dark):not(.preserve-dark *) {
+  border-color: rgba(17, 17, 24, 0.11);
+}
+
+html.light .divide-white\/\[0\.08\] > :not(:first-child) {
+  border-color: rgba(17, 17, 24, 0.09);
+}
+
+html.light .hover\:border-white\/25:hover,
+html.light .hover\:border-white\/30:hover {
+  border-color: rgba(17, 17, 24, 0.24);
+}
+
+html.light .border-violet-300\/70:not(.preserve-dark):not(.preserve-dark *) {
+  border-color: rgba(109, 40, 217, 0.45);
+}
+
+html.light .border-violet-400\/25:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-violet-400\/30:not(.preserve-dark):not(.preserve-dark *),
+html.light .border-violet-400\/35:not(.preserve-dark):not(.preserve-dark *) {
+  border-color: rgba(124, 58, 237, 0.28);
+}
+
+html.light .border-amber-400\/20:not(.preserve-dark):not(.preserve-dark *) {
+  border-color: rgba(217, 119, 6, 0.28);
+}
+
+html.light .border-emerald-400\/30:not(.preserve-dark):not(.preserve-dark *) {
+  border-color: rgba(5, 150, 105, 0.3);
+}
+
+html.light .border-rose-400\/25:not(.preserve-dark):not(.preserve-dark *) {
+  border-color: rgba(225, 29, 72, 0.28);
+}
+
+/* Keep dark UI mockup previews crisp with elevated light-mode shadow */
+html.light .preserve-dark {
+  box-shadow: 0 22px 50px rgba(17, 17, 34, 0.16);
+  border-color: rgba(17, 17, 24, 0.16);
+}
+
+/* Active nav / tab pills */
+html.light .ring-violet-400\/35 {
+  --tw-ring-color: rgba(124, 58, 237, 0.32);
+}
+
+html.light .ring-emerald-400\/30 {
+  --tw-ring-color: rgba(5, 150, 105, 0.3);
+}
+
+/* Theme dropdown elevation */
+html.light .theme-menu {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(17, 17, 24, 0.12);
+  box-shadow: 0 18px 42px rgba(17, 17, 24, 0.12);
+}

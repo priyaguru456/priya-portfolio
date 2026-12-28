@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Priya Guru | Software Engineer &amp; Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Priya Guru is a Software Engineer at PractoMind, Bhubaneswar, Odisha, specializing in full-stack development, CRM applications, Fintech experiences, and modern web technologies."
+    />
+    <meta name="author" content="Priya Guru" />
+    <meta name="theme-color" content="#050508" />
+
+    <!-- Prevent theme flash: defaults to system preference -->
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('pg_theme_v1') || 'system';
+          var isDark =
+            pref === 'dark' ||
+            (pref === 'system' &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var theme = isDark ? 'dark' : 'light';
+          document.documentElement.classList.remove('light', 'dark');
+          document.documentElement.classList.add(theme);
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#050508' : '#f7f7fb');
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Priya Guru | Software Engineer &amp; Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Priya Guru is a Software Engineer at PractoMind, Bhubaneswar, Odisha, specializing in full-stack development, CRM applications, Fintech experiences, and modern web technologies."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Priya Guru | Software Engineer &amp; Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Building modern web applications, real-world CRM platforms, and Fintech experiences through clean code, thoughtful UI, and scalable engineering."
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#050508] text-[#f5f5f7] antialiased selection:bg-violet-500/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
