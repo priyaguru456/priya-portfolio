@@ -141,21 +141,26 @@ export function ProjectMockup({ type, alt }: ProjectMockupProps) {
       )}
 
       {type === 'nexusops' && (
-        <BrowserFrame title="nexusops-ai / workflows" tag="Open Source">
+        <BrowserFrame title="nexusops-ai / enterprise-ops" tag="Open Source">
           <div className="space-y-3">
             <div className="rounded-xl border border-violet-400/25 bg-violet-500/[0.06] p-3.5">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-violet-300">
-                AI Command Interface
-              </p>
+              <div className="flex items-center justify-between">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-violet-300">
+                  RAG AI Assistant · pgvector
+                </p>
+                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[9px] text-emerald-300">
+                  Cited [1][2]
+                </span>
+              </div>
               <p className="mt-1.5 font-mono text-xs text-zinc-200">
-                &gt; Analyze deployment workflow and generate execution plan...
+                &gt; Summarize IT asset &amp; compliance policy approvals pending Q4...
               </p>
             </div>
             <div className="grid grid-cols-3 gap-2.5 text-[11px]">
               {[
-                ['01 · Context', 'Repository parsed'],
-                ['02 · Workflow', 'Steps orchestrated'],
-                ['03 · Review', 'Architecture ready'],
+                ['01 · Approvals', 'Multi-tier chain'],
+                ['02 · Assets', 'IT & expenses'],
+                ['03 · Queues', 'Redis · BullMQ'],
               ].map(([step, detail], i) => (
                 <div key={step} className="rounded-lg border border-white/[0.07] bg-[#08080e] p-3">
                   <p className={`font-mono text-[10px] ${i === 2 ? 'text-emerald-300' : 'text-violet-300'}`}>
@@ -166,31 +171,69 @@ export function ProjectMockup({ type, alt }: ProjectMockupProps) {
               ))}
             </div>
             <div className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 font-mono text-[11px] text-zinc-400">
-              <span>workflow.pipeline.status</span>
-              <span className="text-violet-300">Interactive Workspace</span>
+              <span>express-5 · prisma · postgres-16</span>
+              <span className="text-violet-300">Enterprise Ready</span>
+            </div>
+          </div>
+        </BrowserFrame>
+      )}
+
+      {type === 'electrostock' && (
+        <BrowserFrame title="electrostock / warehouses-erp" tag="Live · Open Source">
+          <div className="space-y-3">
+            <div className="grid grid-cols-3 gap-2.5 text-[11px]">
+              {[
+                ['Warehouses', 'Multi-Site', 'text-violet-300'],
+                ['Orders', 'PO & Sales', 'text-emerald-300'],
+                ['Audit Logs', 'Tracked', 'text-zinc-200'],
+              ].map(([label, val, color]) => (
+                <div key={label} className="rounded-lg border border-white/[0.07] bg-[#08080e] p-3">
+                  <p className="text-[10px] text-zinc-500">{label}</p>
+                  <p className={`mt-1 font-mono text-xs font-medium ${color}`}>{val}</p>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-2 rounded-lg border border-white/[0.06] bg-[#08080e] p-3">
+              {[
+                ['Stock Transfers', 'Warehouse A → B', 'Synced'],
+                ['Purchase Orders', 'Suppliers & SKUs', 'Approved'],
+                ['Workforce ERP', 'Attendance · Shifts · Tasks', 'Active'],
+              ].map(([name, meta, status]) => (
+                <div key={name} className="flex items-center justify-between text-[11px]">
+                  <span className="font-medium text-zinc-200">{name}</span>
+                  <span className="hidden text-zinc-500 sm:inline">{meta}</span>
+                  <span className="rounded-full bg-violet-500/15 px-2 py-0.5 font-mono text-[10px] text-violet-300">
+                    {status}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-white/[0.02] px-3.5 py-2 font-mono text-[10px] text-zinc-400">
+              <span>react · vite · express · prisma · mysql-8</span>
+              <span className="text-emerald-300">Docker Ready</span>
             </div>
           </div>
         </BrowserFrame>
       )}
 
       {type === 'apiwatch' && (
-        <BrowserFrame title="apiwatch / observability" tag="Open Source">
+        <BrowserFrame title="apiwatch / command-center" tag="Open Source">
           <div className="space-y-3">
             <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
               <div>
-                <p className="text-xs font-semibold text-white">Endpoint Health Monitor</p>
-                <p className="font-mono text-[10px] text-zinc-500">Uptime · Latency · Error Tracking</p>
+                <p className="text-xs font-semibold text-white">Multi-Region Probes &amp; SLO Budgets</p>
+                <p className="font-mono text-[10px] text-zinc-500">OTel Logs · Traces · Metrics · RLS</p>
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] text-emerald-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                Healthy
+                Status Live
               </span>
             </div>
             <div className="space-y-2">
               {[
                 ['GET /api/health', '200 OK', 'bar-ok'],
-                ['POST /api/auth/login', '200 OK', 'bar-ok'],
-                ['GET /api/reports', 'Latency Watch', 'bar-warn'],
+                ['POST /otel/v1/traces', 'Ingested', 'bar-ok'],
+                ['SLO Error Budget', 'Latency Watch', 'bar-warn'],
               ].map(([route, state, kind]) => (
                 <div
                   key={route}

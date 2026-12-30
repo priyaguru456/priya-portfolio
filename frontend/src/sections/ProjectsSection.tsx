@@ -22,7 +22,12 @@ function matchesFilter(project: ProjectItem, filter: FilterKey): boolean {
   if (filter === 'all') return true;
   if (filter === 'industry') return project.id === 'real-estate-crm' || project.id === 'fintech-application';
   if (filter === 'ai-tools') return project.id === 'nexusops-ai' || project.id === 'apiwatch';
-  return project.id === 'teamsync' || project.id === 'e-shop' || project.id === 'pizza-store';
+  return (
+    project.id === 'electrostock' ||
+    project.id === 'teamsync' ||
+    project.id === 'e-shop' ||
+    project.id === 'pizza-store'
+  );
 }
 
 export function ProjectsSection() {
@@ -227,6 +232,18 @@ export function ProjectsSection() {
                           View Case Study
                           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                         </button>
+
+                        {project.liveUrl ? (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex h-11 items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-5 text-sm font-medium text-violet-200 transition-colors hover:border-violet-400/60 hover:text-white"
+                          >
+                            Live Demo
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </a>
+                        ) : null}
 
                         {project.githubUrl ? (
                           <a

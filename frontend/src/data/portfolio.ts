@@ -91,6 +91,7 @@ export type ProjectVisualType =
   | 'real-estate-crm'
   | 'fintech'
   | 'nexusops'
+  | 'electrostock'
   | 'apiwatch'
   | 'teamsync'
   | 'eshop'
@@ -161,45 +162,88 @@ export const PROJECTS: ProjectItem[] = [
     id: 'nexusops-ai',
     index: '03',
     name: 'NexusOps AI',
-    category: 'AI Developer Platform',
+    category: 'Enterprise AI Operations Platform',
     badge: 'Open Source',
-    description: 'AI-powered developer productivity and workflow platform.',
+    description:
+      'Enterprise internal operations and workflow platform unifying workforce management, multi-tier approvals, compliance policies, IT assets, and a RAG AI assistant with verifiable source citations.',
     overview:
-      'Brings AI-assisted developer interactions, structured workflow execution, and system architecture visibility into a single modern engineering workspace.',
+      'Built as a full-stack enterprise operations platform featuring service requests, multi-tier approval chains, leave calendars, expense claims, compliance acknowledgments, and an AI knowledge assistant backed by pgvector similarity search, Redis/BullMQ queues, and rotating JWT authentication.',
     highlights: [
-      'Interactive AI command and prompt interface',
-      'Guided workflow execution pipeline view',
-      'Modern dark developer dashboard aesthetic',
-      'Clear modular system architecture layout',
+      'AI & RAG assistant using pgvector cosine search with inline [n] source citations',
+      'Multi-provider LLM architecture supporting Claude, OpenAI embeddings, and offline mock mode',
+      'Workforce workflows spanning service requests, multi-tier approvals, expenses, and IT assets',
+      'Asynchronous background jobs powered by Redis 7 and BullMQ queues',
+      'Hardened Express 5 + Prisma API with HTTP-only refresh token rotation, Helmet, and rate limiting',
     ],
-    technologies: ['React', 'JavaScript', 'Node.js', 'AI Workflows', 'REST APIs'],
+    technologies: [
+      'React 19',
+      'TypeScript',
+      'Node.js',
+      'Express 5',
+      'Prisma',
+      'PostgreSQL + pgvector',
+      'Redis / BullMQ',
+    ],
     visualType: 'nexusops',
     featured: true,
     githubUrl: 'https://github.com/priyaguru456/Nexusops-Ai',
   },
   {
-    id: 'apiwatch',
+    id: 'electrostock',
     index: '04',
-    name: 'APIWatch',
-    category: 'Observability & Monitoring',
+    name: 'ElectroStock',
+    category: 'Full-Stack Inventory & ERP Platform',
     badge: 'Open Source',
-    description: 'API monitoring and observability platform.',
+    description:
+      'Full-stack electronics inventory, warehouse, and business operations platform covering purchase/sales orders, stock transfers, workforce tools, analytics, and audit logs.',
     overview:
-      'Focused on helping engineering teams track endpoint health, inspect response latency patterns, catch failing routes early, and visualize service status clearly.',
+      'Combines a React + Vite frontend with an Express.js REST API, Prisma ORM, and MySQL 8.0 database—complete with JWT authentication, Joi validation, rate limiting, and Docker Compose orchestration for managing multi-warehouse electronics stock and day-to-day enterprise workflows.',
     highlights: [
-      'API uptime dashboard for monitored endpoints',
-      'Response time monitoring and trend visualization',
-      'Error tracking table with status diagnostics',
-      'Clean API health and status overview',
+      'Multi-warehouse inventory tracking, stock transfers, adjustments, and transaction history',
+      'Purchase orders, sales orders, suppliers, customers, and product catalog management',
+      'Workforce management modules for employees, departments, attendance, shifts, and tasks',
+      'Analytics dashboard, reports, notifications, and system-wide audit logs',
+      'Containerized full-stack architecture with Express, Prisma ORM, MySQL 8.0, and JWT auth',
     ],
-    technologies: ['React', 'Node.js', 'Express.js', 'REST APIs', 'Observability UI'],
+    technologies: ['React', 'Vite', 'Node.js', 'Express.js', 'Prisma', 'MySQL 8.0', 'JWT', 'Docker'],
+    visualType: 'electrostock',
+    featured: true,
+    githubUrl: 'https://github.com/priyaguru456/ElectroStock-Web',
+    liveUrl: 'https://electro-stock-web.vercel.app',
+  },
+  {
+    id: 'apiwatch',
+    index: '05',
+    name: 'APIWatch',
+    category: 'Multi-Tenant Observability & Monitoring',
+    badge: 'Open Source',
+    description:
+      'Self-hostable, multi-tenant API monitoring, uptime tracking, incident management, and OpenTelemetry observability platform with SLO error budgets and public status pages.',
+    overview:
+      'Continuously probes HTTP/HTTPS and security endpoints across regions using leader-elected BullMQ workers with SSRF protection, tracks latency percentiles and SLO error budgets, ingests OpenTelemetry logs/traces/metrics, isolates tenant data with PostgreSQL FORCE RLS, and powers automated alerting, postmortems, and standalone public status pages.',
+    highlights: [
+      'Multi-region HTTP/HTTPS and security endpoint probing with dedicated SSRF guard',
+      'Latency percentiles, SLO error budget tracking, and custom command-center dashboards',
+      'OpenTelemetry ingestion pipeline for logs, distributed traces, and metrics',
+      'Incident lifecycle correlation, automated alerting, runbooks, and postmortems',
+      'Multi-tenant PostgreSQL 16 (FORCE RLS), Redis/BullMQ, PgBouncer, and standalone status page',
+    ],
+    technologies: [
+      'React 19',
+      'Node.js',
+      'PostgreSQL 16',
+      'Redis / BullMQ',
+      'OpenTelemetry',
+      'Nginx',
+      'Docker',
+    ],
     visualType: 'apiwatch',
     featured: true,
     githubUrl: 'https://github.com/priyaguru456/API_Watch',
   },
   {
     id: 'teamsync',
-    index: '05',
+    index: '06',
     name: 'TeamSync',
     category: 'Enterprise Web App',
     badge: 'Full-Stack',
@@ -220,7 +264,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'e-shop',
-    index: '06',
+    index: '07',
     name: 'E-Shop',
     category: 'Full-Stack E-Commerce',
     badge: 'MERN Stack',
@@ -240,7 +284,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'pizza-store',
-    index: '07',
+    index: '08',
     name: 'Pizza Store',
     category: 'Food Delivery Web App',
     badge: 'Full-Stack',

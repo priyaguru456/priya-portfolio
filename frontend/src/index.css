@@ -136,7 +136,12 @@
 
   .animate-slow-float,
   .animate-slow-spin,
-  .animate-marquee {
+  .animate-marquee,
+  .footer-cube,
+  .footer-orbit-ring-1,
+  .footer-orbit-ring-2,
+  .footer-orbit-node-wrap,
+  .footer-grid-plane {
     animation: none !important;
   }
 
@@ -146,6 +151,175 @@
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* ==========================================================================
+   3D Animated Footer (perspective grid floor + rotating glass cube + orbits)
+   ========================================================================== */
+.footer-grid-viewport {
+  perspective: 520px;
+}
+
+.footer-grid-plane {
+  position: absolute;
+  inset: -40% -25% 0 -25%;
+  transform-origin: center bottom;
+  transform: rotateX(68deg);
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.22) 1px, transparent 1px);
+  background-size: 54px 54px;
+  animation: footerGridFlow 14s linear infinite;
+}
+
+.footer-grid-fade {
+  background: linear-gradient(
+    to bottom,
+    #050508 0%,
+    rgba(5, 5, 8, 0.72) 38%,
+    rgba(5, 5, 8, 0.12) 100%
+  );
+}
+
+@keyframes footerGridFlow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 54px;
+  }
+}
+
+.footer-cube-stage {
+  perspective: 900px;
+}
+
+.footer-cube {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  transform-style: preserve-3d;
+  animation: footerCubeSpin 18s linear infinite;
+}
+
+@keyframes footerCubeSpin {
+  0% {
+    transform: rotateX(22deg) rotateY(0deg);
+  }
+  50% {
+    transform: rotateX(-16deg) rotateY(180deg);
+  }
+  100% {
+    transform: rotateX(22deg) rotateY(360deg);
+  }
+}
+
+.footer-cube-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.28) 0%,
+    rgba(18, 16, 36, 0.72) 60%,
+    rgba(99, 102, 241, 0.22) 100%
+  );
+  box-shadow:
+    inset 0 0 22px rgba(167, 139, 250, 0.22),
+    0 0 24px rgba(124, 58, 237, 0.16);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f5f3ff;
+  backface-visibility: visible;
+}
+
+.footer-cube-front  { transform: translateZ(42px); }
+.footer-cube-back   { transform: rotateY(180deg) translateZ(42px); }
+.footer-cube-right  { transform: rotateY(90deg) translateZ(42px); }
+.footer-cube-left   { transform: rotateY(-90deg) translateZ(42px); }
+.footer-cube-top    { transform: rotateX(90deg) translateZ(42px); }
+.footer-cube-bottom { transform: rotateX(-90deg) translateZ(42px); }
+
+.footer-orbit-ring {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.footer-orbit-ring-1 {
+  width: 158px;
+  height: 158px;
+  border: 1px solid rgba(167, 139, 250, 0.42);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.18);
+  animation: footerRingOne 16s linear infinite;
+}
+
+.footer-orbit-ring-2 {
+  width: 186px;
+  height: 186px;
+  border: 1px dashed rgba(99, 102, 241, 0.35);
+  animation: footerRingTwo 22s linear infinite;
+}
+
+@keyframes footerRingOne {
+  from {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+@keyframes footerRingTwo {
+  from {
+    transform: rotateX(62deg) rotateY(32deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateX(62deg) rotateY(32deg) rotateZ(0deg);
+  }
+}
+
+.footer-orbit-node-wrap {
+  position: absolute;
+  width: 158px;
+  height: 158px;
+  animation: footerRingOne 16s linear infinite;
+}
+
+.footer-orbit-node {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 9999px;
+  background: #ede9fe;
+  box-shadow: 0 0 14px 4px rgba(167, 139, 250, 0.8);
+}
+
+.footer-wordmark {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(167, 139, 250, 0.12) 48%,
+    rgba(5, 5, 8, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.footer-social-pill:hover {
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.2);
 }
 
 /* ==========================================================================
@@ -520,4 +694,63 @@ html.light .theme-menu {
   background-color: rgba(255, 255, 255, 0.96);
   border-color: rgba(17, 17, 24, 0.12);
   box-shadow: 0 18px 42px rgba(17, 17, 24, 0.12);
+}
+
+/* 3D Animated Footer light mode adaptations */
+html.light .footer-grid-plane {
+  background-image:
+    linear-gradient(to right, rgba(109, 40, 217, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(109, 40, 217, 0.16) 1px, transparent 1px);
+}
+
+html.light .footer-grid-fade {
+  background: linear-gradient(
+    to bottom,
+    #f7f7fb 0%,
+    rgba(247, 247, 251, 0.72) 40%,
+    rgba(247, 247, 251, 0.08) 100%
+  );
+}
+
+html.light .footer-cta-card {
+  box-shadow: 0 20px 50px rgba(76, 29, 149, 0.09);
+}
+
+html.light .footer-cube-face {
+  border-color: rgba(109, 40, 217, 0.42);
+  background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.2) 0%,
+    rgba(255, 255, 255, 0.88) 60%,
+    rgba(196, 181, 253, 0.3) 100%
+  );
+  color: #4c1d95;
+  box-shadow:
+    inset 0 0 18px rgba(124, 58, 237, 0.14),
+    0 10px 28px rgba(109, 40, 217, 0.14);
+}
+
+html.light .footer-orbit-ring-1 {
+  border-color: rgba(109, 40, 217, 0.38);
+}
+
+html.light .footer-orbit-ring-2 {
+  border-color: rgba(79, 70, 229, 0.28);
+}
+
+html.light .footer-orbit-node {
+  background: #7c3aed;
+  box-shadow: 0 0 12px 3px rgba(124, 58, 237, 0.48);
+}
+
+html.light .footer-wordmark {
+  background: linear-gradient(
+    180deg,
+    rgba(76, 29, 149, 0.14) 0%,
+    rgba(124, 58, 237, 0.09) 55%,
+    rgba(247, 247, 251, 0) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

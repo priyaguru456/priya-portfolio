@@ -266,6 +266,15 @@ export function AboutSection() {
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
                 <a
+                  href="https://github.com/priyaguru456/ElectroStock-Web"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-between text-zinc-200 transition-colors hover:text-violet-300"
+                >
+                  <span>ElectroStock</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <a
                   href="https://github.com/priyaguru456/API_Watch"
                   target="_blank"
                   rel="noopener noreferrer"
